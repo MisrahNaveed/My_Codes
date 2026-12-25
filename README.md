@@ -1,3 +1,3 @@
-These codes are based on Linkedlist
-<br>
-Author -- Misrah Naveed(Software Engineer @ CISCO)
+Linked List 
+
+1) Create a Singly Linked List 
