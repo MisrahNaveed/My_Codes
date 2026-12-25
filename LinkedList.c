@@ -6,6 +6,7 @@ struct Node{
     struct Node* next;
 };
 
+//Create LL//
 struct Node* createNode(int value){
     struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
 
@@ -13,7 +14,7 @@ struct Node* createNode(int value){
     newNode->next = NULL;
     return newNode;
 }
-
+//Print LL//
 void printList(struct Node* head){
     struct Node* temp = head;
     while(temp!=NULL){
@@ -22,6 +23,8 @@ void printList(struct Node* head){
     }
     printf("NULL");
 }
+
+//Main function//
 int main(){
     struct Node* head = NULL;
 
