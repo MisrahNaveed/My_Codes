@@ -1,0 +1,11 @@
+# Compiled C programs and build artifacts
+*.exe
+*.EXE
+*.o
+*.obj
+*.out
+*.dll
+*.so
+*.a
+*.lib
+/build/
