@@ -1,29 +1,87 @@
 # Linked List Programs in C
 
-| Source | Operations |
-| --- | --- |
-| `singly.c` | Create, print, insert, delete, search, reverse, middle, detect/remove cycle |
-| `doubly.c` | Create, print forward/backward, insert, delete, reverse |
-| `circular_singly.c` | Create, print, insert, delete (tail pointer) |
-| `circular_doubly.c` | Create, print forward/backward, insert, delete (tail pointer) |
-| `circular_singly_head_only.c` | Alternate head-only insertion at the beginning |
-| `merge_sorted.c` | Merge two sorted, disjoint singly linked lists by relinking existing nodes |
-| `swap_nodes.c` | Swap two nodes by value without swapping their data |
+A collection of reusable C implementations of different linked list data structures and their operations.
 
-The four complete programs contain their own `main()` and should be compiled separately.
-The three additional examples are function-only C sources; compile them with `-c` or
-include them in a separate test program.
+## Project Structure
 
-From the repository root (PowerShell):
+| Directory | Description |
+|---|---|
+| `include/` | Header files containing structures and function declarations |
+| `src/` | Linked list function implementations |
+| `examples/` | Demonstration programs containing `main()` |
 
-```powershell
-New-Item -ItemType Directory -Force build | Out-Null
-gcc -std=c11 -Wall -Wextra LinkedList/singly.c -o build/singly.exe
-.\build\singly.exe
-gcc -std=c11 -Wall -Wextra -c LinkedList/merge_sorted.c -o build/merge_sorted.o
+This modular structure allows linked list functions to be reused when implementing other data structures, such as stacks and queues.
+
+## Programs
+
+| File | Description |
+|---|---|
+| `singly.c` | Singly linked list |
+| `doubly.c` | Doubly linked list |
+| `circular_singly.c` | Circular singly linked list |
+| `circular_doubly.c` | Circular doubly linked list |
+| `circular_singly_head_only.c` | Circular insertion using a head pointer |
+| `merge_sorted.c` | Merge two sorted linked lists |
+| `swap_nodes.c` | Swap two nodes without swapping their data |
+
+## Operations Covered
+
+- Creating and displaying linked lists
+- Inserting and deleting nodes
+- Forward and backward traversal
+- Searching for an element
+- Reversing a linked list
+- Finding the middle node
+- Detecting and removing a cycle
+- Merging two sorted linked lists
+- Swapping two nodes
+
+## How to Compile and Run
+
+Open Git Bash from the repository root.
+
+Create a directory to store compiled executables:
+
+```bash
+mkdir -p build
 ```
 
-All compiled outputs should go in `build/`, which is ignored by Git.
-The examples preserve the supplied PDF algorithms: positions are 1-based and must
-be valid, allocations are assumed to succeed, and the linear programs assume an
-acyclic list except for the explicit Floyd cycle detection/removal examples.
+### Singly Linked List
+
+```bash
+gcc -Wall -Wextra -I LinkedList/include LinkedList/src/singly.c LinkedList/examples/singly_demo.c -o build/singly.exe
+./build/singly.exe
+```
+
+### Doubly Linked List
+
+```bash
+gcc -Wall -Wextra -I LinkedList/include LinkedList/src/doubly.c LinkedList/examples/doubly_demo.c -o build/doubly.exe
+./build/doubly.exe
+```
+
+### Circular Singly Linked List
+
+```bash
+gcc -Wall -Wextra -I LinkedList/include LinkedList/src/circular_singly.c LinkedList/examples/circular_singly_demo.c -o build/circular_singly.exe
+./build/circular_singly.exe
+```
+
+### Circular Doubly Linked List
+
+```bash
+gcc -Wall -Wextra -I LinkedList/include LinkedList/src/circular_doubly.c LinkedList/examples/circular_doubly_demo.c -o build/circular_doubly.exe
+./build/circular_doubly.exe
+```
+
+## Reusability
+
+Header files provide access to existing linked list functions without rewriting their implementations.
+
+The source files can be compiled and linked with other C programs to implement additional data structures.
+
+## Note
+
+- Compiled executables and object files are excluded from Git using `.gitignore`.
+- Generated files are stored locally in the `build/` directory.
+- The implementations assume valid node positions and successful memory allocation.
