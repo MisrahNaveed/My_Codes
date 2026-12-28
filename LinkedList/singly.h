@@ -38,5 +38,10 @@ bool hasCycle(struct Node* head);
 // CYCLE REMOVAL
 void removeCycle(struct Node* head);
 
+// MERGE SORTED LISTS
+struct Node* merge(struct Node* head1, struct Node* head2);
+
+// SWAP NODES
+struct Node* swapNodes(struct Node* head, int x, int y);
 #endif // SINGLY_H
 

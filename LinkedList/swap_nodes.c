@@ -1,13 +1,9 @@
 #include <stddef.h>
+#include "singly.h"
 
-struct Node {
-    int data;
-    struct Node *next;
-};
-
-struct Node *swapNodes(struct Node *head, int x, int y)
-{
-    if (x == y) return head;
+struct Node* swapNodes(struct Node* head, int x, int y) {
+    if (x == y)
+        return head;
 
     struct Node *prevX = NULL, *currX = head;
     struct Node *prevY = NULL, *currY = head;
@@ -16,19 +12,26 @@ struct Node *swapNodes(struct Node *head, int x, int y)
         prevX = currX;
         currX = currX->next;
     }
+
     while (currY && currY->data != y) {
         prevY = currY;
         currY = currY->next;
     }
-    if (!currX || !currY) return head;
 
-    if (prevX) prevX->next = currY;
-    else head = currY;
+    if (!currX || !currY)
+        return head;
 
-    if (prevY) prevY->next = currX;
-    else head = currX;
+    if (prevX)
+        prevX->next = currY;
+    else
+        head = currY;
 
-    struct Node *temp = currX->next;
+    if (prevY)
+        prevY->next = currX;
+    else
+        head = currX;
+
+    struct Node* temp = currX->next;
     currX->next = currY->next;
     currY->next = temp;
 

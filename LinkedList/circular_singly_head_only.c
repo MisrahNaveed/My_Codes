@@ -1,31 +1,21 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include <stddef.h>
+#include "circular_singly.h"
 
-struct Node {
-    int data;
-    struct Node* next;
-};
+struct CSNode* csll_insertAtBeginningHeadOnly(struct CSNode* head, int value) {
+    struct CSNode* newNode = csll_createNode(value);
 
-// ---------- CREATE ----------
-struct Node* createNode(int value) {
-    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
-    newNode->data = value;
-    newNode->next = NULL;
-    return newNode;
-}
-
-// HEAD-ONLY version: has to walk the whole loop just to insert at the FRONT
-struct Node* insertAtBeginningHeadOnly(struct Node* head, int value) {
-    struct Node* newNode = createNode(value);
     if (head == NULL) {
         newNode->next = newNode;
         return newNode;
     }
-    struct Node* last = head;
-    while (last->next != head) {
-        last = last->next;                    // O(n) walk just to find the last node
-    }
+
+    struct CSNode* last = head;
+
+    while (last->next != head)
+        last = last->next;
+
     newNode->next = head;
-    last->next = newNode;                     // last node must point to the new head
+    last->next = newNode;
+
     return newNode;
 }
